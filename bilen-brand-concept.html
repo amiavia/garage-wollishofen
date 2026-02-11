@@ -1017,6 +1017,99 @@
             letter-spacing: 0.15em;
             color: var(--text-muted);
         }
+        /* ==================== MOBILE RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            html { font-size: 16px; }
+
+            .container { padding: 0 1.2rem; }
+
+            /* Cover */
+            .cover { min-height: 100vh; min-height: 100svh; }
+            .cover-content { padding: 1rem; }
+            .cover-title { font-size: clamp(2.8rem, 12vw, 4.5rem); }
+            .cover-subtitle { font-size: 1rem; letter-spacing: 0.2em; margin-bottom: 2.5rem; }
+            .cover-tagline { font-size: 1rem; }
+
+            /* Sections */
+            .section { padding: 5rem 0; }
+            .section-label { margin-bottom: 2rem; }
+
+            /* Etymology */
+            .etymology { grid-template-columns: 1fr; gap: 1.5rem; }
+            .etymology-card { padding: 2rem 1.5rem; }
+            .etymology-name { font-size: 2.8rem; }
+            .etymology-meaning { font-size: 1.1rem; }
+            .brand-dna { padding: 1.5rem; }
+
+            /* Image hero */
+            .image-hero { height: 50vh; min-height: 300px; }
+            .image-hero-caption { bottom: 1.5rem; left: 1.5rem; }
+
+            /* Manifesto */
+            .full-quote { padding: 6rem 1.5rem; }
+
+            /* Values */
+            .values-grid { grid-template-columns: 1fr !important; gap: 1rem; margin-top: 2rem; }
+            .value-card { padding: 2rem 1.5rem; }
+            .value-title { font-size: 1.5rem; }
+
+            /* Testimonials */
+            .testimonials-grid { grid-template-columns: 1fr !important; gap: 1rem; }
+            .testimonial-card { padding: 1.8rem 1.5rem; }
+            .testimonials-badge { flex-direction: row; gap: 1rem; padding: 1.5rem; max-width: 100%; }
+            .testimonials-badge-rating { font-size: 2.2rem; }
+
+            /* Services */
+            .services-grid { grid-template-columns: 1fr !important; }
+            .service-card { padding: 2rem 1.5rem; }
+            .service-name { font-size: 1.5rem; }
+
+            /* Bespoke / pricing */
+            .bespoke { grid-template-columns: 1fr; gap: 2rem; }
+            .bespoke-headline { font-size: clamp(1.8rem, 7vw, 2.5rem); }
+            .bespoke-lead { font-size: 1rem; }
+            .bespoke-comparison { grid-template-columns: 1fr; }
+            .bespoke-promise { padding: 1.5rem; margin-top: 2rem; }
+
+            /* Promise */
+            .promise-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+            /* Heritage */
+            .heritage-banner { grid-template-columns: 1fr; }
+            .heritage-image { min-height: 250px; }
+            .heritage-text { padding: 2.5rem 1.5rem; }
+
+            /* Visual identity */
+            .identity-colors { height: 80px; }
+            .identity-color span { font-size: 0.45rem; }
+            .identity-type { grid-template-columns: 1fr; gap: 2rem; }
+            .type-display { font-size: 2.5rem; }
+
+            /* Logo */
+            .logo-showcase { padding: 5rem 1.5rem; }
+            .logo-mark { font-size: clamp(3rem, 15vw, 5rem); }
+
+            /* Positioning */
+            .positioning-statement { padding: 2rem 1.5rem; }
+            .positioning-statement p { font-size: 1rem; }
+
+            /* SEO section inline grid override */
+            .seo-callouts { grid-template-columns: 1fr !important; }
+
+            /* Footer */
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+        }
+
+        @media (max-width: 400px) {
+            .container { padding: 0 1rem; }
+            .cover-title { font-size: 2.5rem; }
+            .cover-subtitle { font-size: 0.85rem; letter-spacing: 0.15em; }
+            .etymology-name { font-size: 2.2rem; }
+            .service-name { font-size: 1.3rem; }
+            .bespoke-headline { font-size: 1.6rem; }
+            .value-title { font-size: 1.3rem; }
+        }
     </style>
 </head>
 <body>
@@ -1548,7 +1641,7 @@
                 </div>
             </div>
 
-            <div style="margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 900px;">
+            <div class="seo-callouts" style="margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 900px;">
                 <div class="bespoke-promise">
                     <p>
                         <strong>Content-Strategie:</strong> W&ouml;chentliche Google Posts mit saisonalen
