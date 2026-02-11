@@ -1,0 +1,26 @@
+[
+  {
+    "id": "hero_hands",
+    "name": "The Knowing Hands",
+    "filename": "hero_hands.png",
+    "success": true
+  },
+  {
+    "id": "hero_fire",
+    "name": "The Burning Passion",
+    "filename": "hero_fire.png",
+    "success": true
+  },
+  {
+    "id": "hero_portrait",
+    "name": "The Master Mechanic",
+    "filename": "hero_portrait.png",
+    "success": true
+  },
+  {
+    "id": "hero_exterior",
+    "name": "Mutschellenstrasse 101",
+    "filename": "hero_exterior.png",
+    "success": true
+  }
+]

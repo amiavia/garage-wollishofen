@@ -1,0 +1,16 @@
+# API keys and secrets
+.secrets/
+.credentials/
+*.env
+
+# Python scripts with API keys
+generate_*.py
+transform_*.py
+
+# Strategy docs (internal only)
+STRATEGY.md
+NAME-PROPOSALS.md
+
+# OS files
+.DS_Store
+__pycache__/

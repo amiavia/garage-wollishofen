@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GARAGE WOLLISHOFEN — Markenkonzept</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --anthracite: #2D2D2D;
+            --anthracite-deep: #1A1A1A;
+            --warm-white: #F5F2EE;
+            --petroleum: #1B4B5A;
+            --petroleum-light: #2A6B7E;
+            --amber: #C47D2B;
+            --amber-glow: #E8943A;
+            --signal-red: #B8342C;
+            --text-primary: #F5F2EE;
+            --text-secondary: rgba(245, 242, 238, 0.65);
+            --text-muted: rgba(245, 242, 238, 0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 18px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--anthracite-deep);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2.5rem;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ==================== COVER ==================== */
+        .cover {
+            position: relative;
+            height: 100vh;
+            min-height: 750px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .cover-bg {
+            position: absolute;
+            inset: 0;
+            background: url('assets/hero_fire.jpg') center center / cover no-repeat;
+            filter: brightness(0.25) contrast(1.15);
+            transform: scale(1.05);
+        }
+
+        .cover-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(26, 26, 26, 0.5) 0%,
+                rgba(26, 26, 26, 0.05) 35%,
+                rgba(26, 26, 26, 0.5) 75%,
+                rgba(26, 26, 26, 1) 100%
+            );
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .cover-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 2.5rem;
+        }
+
+        .cover-title {
+            font-size: clamp(4rem, 10vw, 9rem);
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 0.85;
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+        }
+
+        .cover-subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 200;
+            letter-spacing: 0.45em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 4rem;
+        }
+
+        .cover-tagline {
+            font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+            font-weight: 300;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .cover-tagline em {
+            color: var(--amber);
+            font-style: normal;
+            font-weight: 500;
+        }
+
+        .cover-scroll {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.6rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-family: 'JetBrains Mono', monospace;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .cover-scroll .line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(180deg, var(--amber) 0%, transparent 100%);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* ==================== SECTIONS ==================== */
+        .section {
+            padding: 9rem 0;
+            position: relative;
+        }
+
+        .section--dark { background: var(--anthracite-deep); }
+        .section--medium { background: var(--anthracite); }
+        .section--accent { background: var(--petroleum); }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 3.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .section-label::before {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 1px;
+            background: var(--amber);
+        }
+
+        /* ==================== ETYMOLOGY ==================== */
+        .etymology {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .etymology { grid-template-columns: 1fr; }
+        }
+
+        .etymology-card {
+            position: relative;
+            padding: 3.5rem;
+            border: 1px solid rgba(245, 242, 238, 0.06);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .etymology-card--knows {
+            background: linear-gradient(135deg, rgba(27, 75, 90, 0.2) 0%, transparent 50%);
+        }
+
+        .etymology-card--burns {
+            background: linear-gradient(135deg, rgba(196, 125, 43, 0.2) 0%, transparent 50%);
+        }
+
+        .etymology-turkish {
+            font-size: 0.6rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 1.2rem;
+        }
+
+        .etymology-name {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 0.95;
+            margin-bottom: 0.4rem;
+        }
+
+        .etymology-meaning {
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: var(--amber);
+            margin-bottom: 2rem;
+        }
+
+        .etymology-desc {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+        }
+
+        .brand-dna {
+            margin-top: 4rem;
+            padding: 2.5rem 3rem;
+            background: rgba(196, 125, 43, 0.06);
+            border: 1px solid rgba(196, 125, 43, 0.15);
+            border-radius: 2px;
+        }
+
+        .brand-dna h4 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 1rem;
+        }
+
+        .brand-dna p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+        }
+
+        .brand-dna strong {
+            color: var(--warm-white);
+            font-weight: 600;
+        }
+
+        /* ==================== IMAGE HERO ==================== */
+        .image-hero {
+            position: relative;
+            height: 75vh;
+            min-height: 550px;
+            overflow: hidden;
+        }
+
+        .image-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                0deg,
+                var(--anthracite-deep) 0%,
+                transparent 25%,
+                transparent 75%,
+                var(--anthracite) 100%
+            );
+        }
+
+        .image-hero-caption {
+            position: absolute;
+            bottom: 3.5rem;
+            left: 3.5rem;
+            z-index: 2;
+        }
+
+        .image-hero-caption h3 {
+            font-size: 0.65rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--amber);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .image-hero-caption p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.3rem;
+        }
+
+        /* ==================== MANIFESTO ==================== */
+        .manifesto {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .manifesto-text {
+            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+            font-weight: 300;
+            line-height: 1.7;
+            color: var(--warm-white);
+        }
+
+        .manifesto-text strong {
+            font-weight: 800;
+        }
+
+        .manifesto-text em {
+            color: var(--amber);
+            font-style: normal;
+            font-weight: 500;
+        }
+
+        .manifesto-attr {
+            margin-top: 3.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* ==================== VALUES ==================== */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 900px) {
+            .values-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 500px) {
+            .values-grid { grid-template-columns: 1fr; }
+        }
+
+        .value-card {
+            padding: 3rem 2rem;
+            border-top: 3px solid var(--amber);
+            background: rgba(245, 242, 238, 0.02);
+        }
+
+        .value-card:hover {
+            background: rgba(245, 242, 238, 0.05);
+        }
+
+        .value-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--amber);
+            letter-spacing: 0.15em;
+            margin-bottom: 2rem;
+        }
+
+        .value-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+
+        .value-subtitle {
+            font-size: 0.85rem;
+            color: var(--amber);
+            font-style: italic;
+            margin-bottom: 1.2rem;
+        }
+
+        .value-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ==================== FULL QUOTE ==================== */
+        .full-quote {
+            padding: 12rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .full-quote-bg {
+            position: absolute;
+            inset: 0;
+            background: url('assets/hero_hands.jpg') center center / cover no-repeat;
+            filter: brightness(0.12) contrast(1.1) saturate(0.5);
+        }
+
+        .full-quote-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .full-quote-text {
+            font-size: clamp(1.6rem, 4vw, 2.8rem);
+            font-weight: 300;
+            line-height: 1.5;
+            font-style: italic;
+            color: var(--warm-white);
+        }
+
+        .full-quote-attr {
+            margin-top: 2.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--amber);
+        }
+
+        /* ==================== SERVICES ==================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: rgba(245, 242, 238, 0.06);
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 700px) {
+            .services-grid { grid-template-columns: 1fr; }
+        }
+
+        .service-card {
+            padding: 3.5rem;
+            background: var(--anthracite-deep);
+        }
+
+        .service-card:hover {
+            background: rgba(27, 75, 90, 0.12);
+        }
+
+        .service-name {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 0.3rem;
+        }
+
+        .service-tagline {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 1.8rem;
+        }
+
+        .service-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ==================== BESPOKE MODEL ==================== */
+        .bespoke {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .bespoke { grid-template-columns: 1fr; gap: 3rem; }
+        }
+
+        .bespoke-headline {
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .bespoke-headline span {
+            color: var(--amber);
+        }
+
+        .bespoke-lead {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            margin-bottom: 2rem;
+        }
+
+        .bespoke-lead strong {
+            color: var(--warm-white);
+            font-weight: 600;
+        }
+
+        .bespoke-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .bespoke-col {
+            padding: 2rem;
+            border-radius: 2px;
+        }
+
+        .bespoke-col--old {
+            background: rgba(184, 52, 44, 0.08);
+            border: 1px solid rgba(184, 52, 44, 0.2);
+        }
+
+        .bespoke-col--new {
+            background: rgba(196, 125, 43, 0.08);
+            border: 1px solid rgba(196, 125, 43, 0.2);
+        }
+
+        .bespoke-col h4 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+        }
+
+        .bespoke-col--old h4 { color: var(--signal-red); }
+        .bespoke-col--new h4 { color: var(--amber); }
+
+        .bespoke-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .bespoke-col li {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 2;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .bespoke-col--old li::before {
+            content: '✕';
+            position: absolute;
+            left: 0;
+            color: var(--signal-red);
+            font-size: 0.7rem;
+            top: 0.15rem;
+        }
+
+        .bespoke-col--new li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--amber);
+            font-weight: 700;
+        }
+
+        .bespoke-right {
+            padding: 3rem;
+            background: rgba(245, 242, 238, 0.03);
+            border: 1px solid rgba(245, 242, 238, 0.06);
+            border-radius: 2px;
+        }
+
+        .bespoke-equation {
+            text-align: center;
+        }
+
+        .bespoke-equation .step {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 2.4;
+        }
+
+        .bespoke-equation .operator {
+            color: var(--amber);
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .bespoke-equation .result {
+            display: block;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 900;
+            color: var(--warm-white);
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--amber);
+        }
+
+        .bespoke-equation .footnote {
+            display: block;
+            margin-top: 0.8rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .bespoke-promise {
+            margin-top: 3rem;
+            padding: 2rem 2.5rem;
+            background: rgba(27, 75, 90, 0.15);
+            border-left: 3px solid var(--petroleum-light);
+            border-radius: 0 2px 2px 0;
+        }
+
+        .bespoke-promise p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .bespoke-promise strong {
+            color: var(--warm-white);
+        }
+
+        /* ==================== PROMISE ==================== */
+        .promise-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .promise-grid { grid-template-columns: 1fr; }
+        }
+
+        .promise-item {
+            padding-left: 1.5rem;
+            border-left: 2px solid var(--amber);
+        }
+
+        .promise-item h4 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 0.7rem;
+        }
+
+        .promise-item p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ==================== HERITAGE ==================== */
+        .heritage-banner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            min-height: 500px;
+        }
+
+        @media (max-width: 768px) {
+            .heritage-banner { grid-template-columns: 1fr; }
+        }
+
+        .heritage-image {
+            background: url('assets/hero_exterior_transformed.jpg') center center / cover no-repeat;
+            min-height: 500px;
+        }
+
+        .heritage-text {
+            padding: 5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--anthracite);
+        }
+
+        .heritage-text h3 {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.15;
+        }
+
+        .heritage-text p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            margin-bottom: 1rem;
+        }
+
+        .heritage-highlight {
+            margin-top: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            background: rgba(196, 125, 43, 0.1);
+            border-left: 3px solid var(--amber);
+        }
+
+        .heritage-highlight p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--amber);
+            font-weight: 600;
+        }
+
+        /* ==================== VISUAL IDENTITY ==================== */
+        .identity-colors {
+            display: flex;
+            gap: 0;
+            margin-top: 3rem;
+            height: 140px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .identity-color {
+            flex: 1;
+            display: flex;
+            align-items: flex-end;
+            padding: 1rem;
+            transition: flex 0.4s ease;
+            cursor: default;
+        }
+
+        .identity-color:hover { flex: 2.5; }
+
+        .identity-color span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.55rem;
+            letter-spacing: 0.1em;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .identity-color:hover span { opacity: 1; }
+
+        .c-anthracite { background: var(--anthracite); }
+        .c-anthracite span { color: var(--text-secondary); }
+        .c-warm-white { background: var(--warm-white); }
+        .c-warm-white span { color: var(--anthracite); }
+        .c-petroleum { background: var(--petroleum); }
+        .c-petroleum span { color: var(--warm-white); }
+        .c-amber { background: var(--amber); }
+        .c-amber span { color: var(--anthracite-deep); }
+        .c-signal { background: var(--signal-red); }
+        .c-signal span { color: var(--warm-white); }
+
+        .identity-type {
+            margin-top: 5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+        }
+
+        @media (max-width: 768px) {
+            .identity-type { grid-template-columns: 1fr; gap: 3rem; }
+        }
+
+        .type-sample h3 {
+            font-size: 0.6rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 2rem;
+        }
+
+        .type-display {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+        }
+
+        .type-mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            line-height: 2;
+            color: var(--petroleum-light);
+        }
+
+        /* ==================== LOGO SHOWCASE ==================== */
+        .logo-showcase {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem;
+            text-align: center;
+        }
+
+        .logo-mark {
+            font-size: clamp(4.5rem, 12vw, 10rem);
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 0.85;
+            text-transform: uppercase;
+        }
+
+        .logo-mark-sub {
+            font-size: clamp(1.5rem, 4vw, 3.5rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .logo-divider {
+            width: 80px;
+            height: 2px;
+            background: var(--amber);
+            margin: 3rem 0;
+        }
+
+        .logo-location {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .logo-etymology {
+            margin-top: 2rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* ==================== POSITIONING ==================== */
+        .positioning-statement {
+            max-width: 850px;
+            padding: 4rem 4.5rem;
+            border-left: 4px solid var(--amber);
+            margin-top: 3rem;
+            background: rgba(196, 125, 43, 0.04);
+        }
+
+        .positioning-statement p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: var(--text-secondary);
+        }
+
+        .positioning-statement strong {
+            color: var(--warm-white);
+            font-weight: 700;
+        }
+
+        /* ==================== TESTIMONIALS ==================== */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 900px) {
+            .testimonials-grid { grid-template-columns: 1fr; }
+        }
+
+        .testimonial-card {
+            padding: 2.5rem 2rem;
+            background: rgba(245, 242, 238, 0.03);
+            border-left: 3px solid var(--petroleum-light);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '\201C';
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 4rem;
+            font-weight: 900;
+            color: rgba(196, 125, 43, 0.12);
+            line-height: 1;
+        }
+
+        .testimonial-stars {
+            font-size: 0.85rem;
+            color: var(--amber);
+            letter-spacing: 0.15em;
+            margin-bottom: 1.2rem;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-attr {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.55rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .testimonials-badge {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 3.5rem;
+            padding: 2rem 2.5rem;
+            background: rgba(27, 75, 90, 0.12);
+            border: 1px solid rgba(27, 75, 90, 0.25);
+            max-width: 500px;
+        }
+
+        .testimonials-badge-rating {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--amber);
+            line-height: 1;
+        }
+
+        .testimonials-badge-text {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .testimonials-badge-text strong {
+            color: var(--warm-white);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            padding: 7rem 0 3rem;
+            border-top: 1px solid rgba(245, 242, 238, 0.06);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+        }
+
+        .footer-brand h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .footer-col h4 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.55rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-col p, .footer-col a {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            line-height: 2.2;
+            display: block;
+        }
+
+        .footer-col a:hover { color: var(--warm-white); }
+
+        .footer-bottom {
+            margin-top: 5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(245, 242, 238, 0.06);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .footer-bottom p {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.55rem;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== COVER ==================== -->
+    <section class="cover">
+        <div class="cover-bg"></div>
+        <div class="cover-gradient"></div>
+        <div class="cover-content">
+            <p class="cover-label">Markenkonzept &mdash; Gesch&auml;ftsmodell Redesign</p>
+            <h1 class="cover-title">Garage<br>Wollishofen</h1>
+            <p class="cover-subtitle">Bilen &amp; Yanar</p>
+            <p class="cover-tagline">
+                Wir reparieren, was kaputt ist.<br>
+                <em>Nicht mehr. Nicht weniger.</em>
+            </p>
+        </div>
+        <div class="cover-scroll">
+            <span>Scroll</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <!-- ==================== DIE NAMEN ==================== -->
+    <section class="section section--dark">
+        <div class="container">
+            <div class="section-label">Die Namen hinter der Marke</div>
+
+            <div class="etymology">
+                <div class="etymology-card etymology-card--knows">
+                    <p class="etymology-turkish">T&uuml;rkisch &middot; von bilmek (wissen)</p>
+                    <h2 class="etymology-name">Bilen</h2>
+                    <p class="etymology-meaning">&laquo; Der Wissende &raquo;</p>
+                    <p class="etymology-desc">
+                        Der, der weiss. Ein Mechaniker, dessen Name sein Versprechen ist &mdash;
+                        Jahrzehnte diagnostischer Meisterschaft, ein Gesp&uuml;r daf&uuml;r,
+                        was ein Auto wirklich braucht. Wissen, das durch zehntausend Motoren
+                        erworben wurde &mdash; nicht aus einem Lehrbuch.
+                    </p>
+                </div>
+
+                <div class="etymology-card etymology-card--burns">
+                    <p class="etymology-turkish">T&uuml;rkisch &middot; von yanmak (brennen)</p>
+                    <h2 class="etymology-name">Yanar</h2>
+                    <p class="etymology-meaning">&laquo; Der Brennende &raquo;</p>
+                    <p class="etymology-desc">
+                        Der, der brennt. Feuer ist das Herz jedes Motors &mdash;
+                        Verbrennung wird zu Bewegung, rohe Energie durch K&ouml;nnen geb&auml;ndigt.
+                        Das ist nicht nur Arbeit. Das ist Leidenschaft,
+                        die man sehen kann.
+                    </p>
+                </div>
+            </div>
+
+            <div class="brand-dna">
+                <h4>Marken-DNA</h4>
+                <p>
+                    Zwei t&uuml;rkische Namen. Zwei Kr&auml;fte, die das Automobilhandwerk ausmachen.
+                    <strong>Wissen</strong> diagnostiziert. <strong>Feuer</strong> transformiert.
+                    Zusammen ergeben sie den kompletten Mechaniker: der Verstand, der versteht,
+                    und die H&auml;nde, die es richtig machen. Das ist keine Marketingerfindung &mdash;
+                    es ist die Markenwahrheit, best&auml;tigt durch jede Kundenbewertung.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PORTRAIT ==================== -->
+    <div class="image-hero">
+        <img src="assets/hero_portrait_v2.jpg" alt="Der Meistermechaniker in seiner Werkstatt" loading="lazy">
+        <div class="image-hero-overlay"></div>
+        <div class="image-hero-caption">
+            <h3>Die Werkstatt</h3>
+            <p>Mutschellenstrasse 101 &mdash; Wollishofen, Z&uuml;rich</p>
+        </div>
+    </div>
+
+    <!-- ==================== MANIFEST ==================== -->
+    <section class="section section--dark">
+        <div class="container">
+            <div class="manifesto">
+                <div class="section-label" style="justify-content: center;">Manifest</div>
+                <p class="manifesto-text">
+                    <strong>Wir wissen, was Ihr Auto braucht.</strong><br><br>
+                    Kein Verkauf. Keine unn&ouml;tigen Teile.<br>
+                    Keine &Uuml;berraschungen.<br><br>
+                    Wir reparieren, was kaputt ist.<br>
+                    <em>Nicht mehr. Nicht weniger.</em><br><br>
+                    Seit Jahren an der Mutschellenstrasse.<br>
+                    Ihre Garage des Vertrauens in Wollishofen.
+                </p>
+                <p class="manifesto-attr">Garage Wollishofen &mdash; 8038 Z&uuml;rich</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WERTE ==================== -->
+    <section class="section section--medium">
+        <div class="container">
+            <div class="section-label">Unsere Werte</div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <p class="value-number">01</p>
+                    <h3 class="value-title">Wissen</h3>
+                    <p class="value-subtitle">Bilen &mdash; der Wissende</p>
+                    <p class="value-desc">
+                        Das diagnostische Auge, das sieht, was andere &uuml;bersehen.
+                        Jahrzehnte Erfahrung, destilliert zu Intuition.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <p class="value-number">02</p>
+                    <h3 class="value-title">Leiden&shy;schaft</h3>
+                    <p class="value-subtitle">Yanar &mdash; der Brennende</p>
+                    <p class="value-desc">
+                        Das Feuer, das jede Reparatur antreibt.
+                        Kein Job &mdash; eine Berufung. Brennende Hingabe zum Handwerk.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <p class="value-number">03</p>
+                    <h3 class="value-title">Ehrlich&shy;keit</h3>
+                    <p class="value-subtitle">Keine versteckten Kosten</p>
+                    <p class="value-desc">
+                        Transparente Preise. Wir reparieren, was kaputt ist &mdash;
+                        und ersetzen nicht, was funktioniert. Ihr Vertrauen, verdient.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <p class="value-number">04</p>
+                    <h3 class="value-title">Hand&shy;werk</h3>
+                    <p class="value-subtitle">Reparieren statt ersetzen</p>
+                    <p class="value-desc">
+                        Reparatur vor Ersatz. K&ouml;nnen vor Abk&uuml;rzung.
+                        Schweizer Pr&auml;zision trifft den Griff des Handwerkers.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KUNDENZITAT ==================== -->
+    <section class="full-quote">
+        <div class="full-quote-bg"></div>
+        <div class="full-quote-content">
+            <p class="full-quote-text">
+                &laquo; Seit sechs Jahren mein einziger Mechaniker.
+                Endlich jemand, der das repariert, was kaputt ist,
+                und es nicht einfach ersetzt. &raquo;
+            </p>
+            <p class="full-quote-attr">Stammkunde &mdash; Google Rezension</p>
+        </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS ==================== -->
+    <section class="section section--dark">
+        <div class="container">
+            <div class="section-label">Was unsere Kunden sagen</div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">&starf;&starf;&starf;&starf;&starf;</div>
+                    <p class="testimonial-text">
+                        Seit sechs Jahren mein einziger Mechaniker. Repariert, was kaputt ist,
+                        und ersetzt es nicht einfach. Endlich jemand, dem man vertrauen kann.
+                    </p>
+                    <p class="testimonial-attr">Stammkunde &mdash; Google Rezension</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">&starf;&starf;&starf;&starf;&starf;</div>
+                    <p class="testimonial-text">
+                        Kompetent, professionell und gr&uuml;ndlich. Findet immer eine L&ouml;sung &mdash;
+                        auch wenn andere Werkst&auml;tten aufgeben. Faire Preise, keine versteckten Kosten.
+                    </p>
+                    <p class="testimonial-attr">Google Rezension</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">&starf;&starf;&starf;&starf;&starf;</div>
+                    <p class="testimonial-text">
+                        Schnell und zuverl&auml;ssig. Wurde ehrlich beraten und nicht zu
+                        unn&ouml;tigen Reparaturen gedr&auml;ngt. So sollte eine Werkstatt sein.
+                    </p>
+                    <p class="testimonial-attr">Google Rezension</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">&starf;&starf;&starf;&starf;&starf;</div>
+                    <p class="testimonial-text">
+                        Top Service zu fairen Preisen. Mein Auto l&auml;uft wieder einwandfrei.
+                        Klare Empfehlung f&uuml;r alle in Wollishofen und Umgebung.
+                    </p>
+                    <p class="testimonial-attr">Google Rezension</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">&starf;&starf;&starf;&starf;&starf;</div>
+                    <p class="testimonial-text">
+                        MFK-Vorbereitung perfekt gemacht. Beim ersten Mal bestanden, ohne
+                        unn&ouml;tige Zusatzarbeiten. Sehr transparent bei den Kosten.
+                    </p>
+                    <p class="testimonial-attr">Google Rezension</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">&starf;&starf;&starf;&starf;&starf;</div>
+                    <p class="testimonial-text">
+                        Ein Mechaniker, der wirklich versteht, was er tut.
+                        Erkl&auml;rt alles verst&auml;ndlich und macht nur, was wirklich n&ouml;tig ist.
+                        Absolutes Vertrauen.
+                    </p>
+                    <p class="testimonial-attr">Google Rezension</p>
+                </div>
+            </div>
+
+            <div class="testimonials-badge">
+                <div class="testimonials-badge-rating">4.2</div>
+                <div class="testimonials-badge-text">
+                    <strong>&starf;&starf;&starf;&starf;&star; Google Bewertung</strong>
+                    27 Rezensionen &mdash; Tendenz steigend.<br>
+                    Ziel: 50+ Bewertungen, 4.8+ Sterne.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LEISTUNGEN ==================== -->
+    <section class="section section--dark">
+        <div class="container">
+            <div class="section-label">Leistungen</div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3 class="service-name">Diagnose</h3>
+                    <p class="service-tagline">Wissen, was Sache ist</p>
+                    <p class="service-desc">
+                        Umfassender Fahrzeug-Check mit schriftlichem Bericht.
+                        Ehrliche Einsch&auml;tzung &mdash; auch wenn die Antwort lautet:
+                        &laquo; Ihr Auto braucht nichts. &raquo; Keine Verpflichtung.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h3 class="service-name">Service</h3>
+                    <p class="service-tagline">Vorsorge statt Nachsorge</p>
+                    <p class="service-desc">
+                        &Ouml;l, Filter, Fl&uuml;ssigkeiten, Mehrpunkt-Inspektion.
+                        Saisonale Pakete: Wintercheck &amp; Sommercheck.
+                        Vorsorge, die das Leben Ihres Autos verl&auml;ngert.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h3 class="service-name">Reparatur</h3>
+                    <p class="service-tagline">Reparieren, nicht ersetzen</p>
+                    <p class="service-desc">
+                        Schriftlicher Kostenvoranschlag, bevor ein Schraubenschl&uuml;ssel
+                        angesetzt wird. Nur freigegebene Arbeiten werden ausgef&uuml;hrt.
+                        Original- und Qualit&auml;ts-Ersatzteile.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h3 class="service-name">MFK</h3>
+                    <p class="service-tagline">Bestanden beim ersten Mal</p>
+                    <p class="service-desc">
+                        Vor-Inspektion zur Identifizierung wahrscheinlicher M&auml;ngel.
+                        Gezielte Reparaturen f&uuml;r das Bestehen.
+                        Wir wissen, worauf die Pr&uuml;fer achten.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PREISMODELL (VEREINFACHT) ==================== -->
+    <section class="section section--medium">
+        <div class="container">
+            <div class="section-label">Warum wir g&uuml;nstiger sind</div>
+
+            <div style="max-width: 750px;">
+                <h3 class="bespoke-headline">
+                    Wir bestellen gezielt.<br>
+                    <span>Sie zahlen nur, was n&ouml;tig ist.</span>
+                </h3>
+
+                <p class="bespoke-lead">
+                    Wir halten kein grosses Ersatzteillager.
+                    Stattdessen bestellen wir <strong>genau das Teil, das Ihr Auto braucht</strong> &mdash;
+                    direkt, schnell, ohne Lagerkosten-Aufschlag auf Ihrer Rechnung.
+                </p>
+
+                <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.8; margin-top: 1.5rem;">
+                    Das bedeutet: Manchmal ist ein Teil nicht sofort da.
+                    Daf&uuml;r bezahlen Sie keinen Rappen f&uuml;r etwas, das Sie nicht brauchen.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PNEU-SERVICE ==================== -->
+    <div class="image-hero" style="height: 60vh; min-height: 400px;">
+        <img src="assets/hero_pneu.jpg" alt="Pneu-Service und Reifeneinlagerung" loading="lazy">
+        <div class="image-hero-overlay"></div>
+        <div class="image-hero-caption">
+            <h3>Pneu-Service</h3>
+            <p>Wechsel &middot; Bestellung &middot; Einlagerung</p>
+        </div>
+    </div>
+
+    <section class="section section--dark">
+        <div class="container">
+            <div class="section-label">Pneu-Komplett-Service</div>
+
+            <div style="max-width: 750px; margin-bottom: 4rem;">
+                <h3 class="bespoke-headline">
+                    Sommer. Winter.<br>
+                    <span>Sorglos.</span>
+                </h3>
+                <p class="bespoke-lead">
+                    Von der Bestellung &uuml;ber die Montage bis zur Einlagerung &mdash;
+                    Ihr Pneu-Service aus einer Hand. Sie m&uuml;ssen sich um nichts k&uuml;mmern.
+                </p>
+            </div>
+
+            <div class="services-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="service-card">
+                    <h3 class="service-name">Pneuwechsel</h3>
+                    <p class="service-tagline">Saisonaler Wechsel</p>
+                    <p class="service-desc">
+                        Professioneller Wechsel Ihrer Sommer- und Winterpneus.
+                        Auswuchten, Ventilcheck und Reifendruck inklusive.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h3 class="service-name">Pneubestellung</h3>
+                    <p class="service-tagline">Alle Marken, faire Preise</p>
+                    <p class="service-desc">
+                        Wir beraten, bestellen und montieren &mdash; genau die richtigen Pneus
+                        f&uuml;r Ihr Fahrzeug und Ihr Budget.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h3 class="service-name">Einlagerung</h3>
+                    <p class="service-tagline">Sicher aufbewahrt</p>
+                    <p class="service-desc">
+                        Ihre Pneus lagern sicher bei uns &mdash; fachgerecht, trocken,
+                        bereit f&uuml;r den n&auml;chsten Saisonwechsel.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VERSPRECHEN ==================== -->
+    <section class="section section--dark">
+        <div class="container">
+            <div class="section-label">Unser Versprechen</div>
+
+            <div class="promise-grid">
+                <div class="promise-item">
+                    <h4>Kostenvoranschlag zuerst</h4>
+                    <p>Schriftlicher Kostenvoranschlag vor jeder Arbeit. Keine &Uuml;berraschungen, keine Unklarheiten. Sie wissen genau, was Sie bezahlen, bevor wir anfangen.</p>
+                </div>
+                <div class="promise-item">
+                    <h4>Immer mit Ihrer Zustimmung</h4>
+                    <p>Keine Reparatur ohne Ihr ausdr&uuml;ckliches Einverst&auml;ndnis. Wir beginnen nie ohne Ihr Go. Ihr Auto, Ihre Entscheidung.</p>
+                </div>
+                <div class="promise-item">
+                    <h4>Reparieren vor Ersetzen</h4>
+                    <p>Wenn ein Teil repariert werden kann, reparieren wir es. Keine unn&ouml;tigen Neuteile. Keine aufgebl&auml;hten Rechnungen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HERITAGE ==================== -->
+    <div class="heritage-banner">
+        <div class="heritage-image"></div>
+        <div class="heritage-text">
+            <div class="section-label">Herkunft &mdash; Mutschellenstrasse</div>
+            <h3>Verwurzelt in Wollishofen.<br>Benannt nach dem Motorsport.</h3>
+            <p>
+                Die Mutschellenstrasse &mdash; erstmals 1366 urkundlich erw&auml;hnt,
+                benannt nach dem Mutschellenpass im Kanton Aargau:
+                Heimat des GP Mutschellen, der &uuml;ber 100 Jahre
+                Schweizer Motorsportgeschichte feiert.
+            </p>
+            <p>
+                Von dieser Strasse in Wollishofen baut ein Mechaniker
+                Beziehungen, die Jahrzehnte dauern. Keine Franchise.
+                Keine Kette. Ein Name, dem Sie vertrauen.
+            </p>
+            <div class="heritage-highlight">
+                <p>GP Mutschellen &mdash; N&auml;chstes Event: 3. Mai 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VISUELLE IDENTIT&Auml;T ==================== -->
+    <section class="section section--dark">
+        <div class="container">
+            <div class="section-label">Visuelle Identit&auml;t</div>
+
+            <div class="identity-colors">
+                <div class="identity-color c-anthracite"><span>Anthrazit #2D2D2D</span></div>
+                <div class="identity-color c-warm-white"><span>Warmweiss #F5F2EE</span></div>
+                <div class="identity-color c-petroleum"><span>Petroleum #1B4B5A</span></div>
+                <div class="identity-color c-amber"><span>Bernstein #C47D2B</span></div>
+                <div class="identity-color c-signal"><span>Signal #B8342C</span></div>
+            </div>
+
+            <div class="identity-type">
+                <div class="type-sample">
+                    <h3>&Uuml;berschriften &amp; Wortmarke</h3>
+                    <p class="type-display">
+                        GARAGE<br>
+                        <span style="color: var(--amber);">WOLLISHOFEN</span>
+                    </p>
+                    <p style="margin-top: 1.5rem; font-size: 0.75rem; color: var(--text-muted);">
+                        Inter 900 &middot; -0.03em Laufweite
+                    </p>
+                </div>
+
+                <div class="type-sample">
+                    <h3>Technisch &amp; Labels</h3>
+                    <p class="type-mono">
+                        MUTSCHELLENSTRASSE 101<br>
+                        8038 Z&Uuml;RICH, SCHWEIZ<br>
+                        076 245 83 29<br>
+                        <br>
+                        MO&ndash;FR 08:30&ndash;18:30<br>
+                        SA 10:00&ndash;16:00
+                    </p>
+                    <p style="margin-top: 1.5rem; font-size: 0.75rem; color: var(--text-muted);">
+                        JetBrains Mono 400 &middot; 0.15em Laufweite
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LOGO ==================== -->
+    <section class="section section--medium">
+        <div class="logo-showcase">
+            <div class="section-label" style="justify-content: center; margin-bottom: 4rem;">Wortmarke</div>
+            <h2 class="logo-mark">Garage</h2>
+            <h2 class="logo-mark-sub">Wollishofen</h2>
+            <div class="logo-divider"></div>
+            <p class="logo-location">Mutschellenstrasse 101 &middot; 8038 Z&uuml;rich</p>
+            <p class="logo-etymology">Bilen &amp; Yanar &mdash; Der Wissende &amp; Der Brennende</p>
+        </div>
+    </section>
+
+    <!-- ==================== POSITIONIERUNG ==================== -->
+    <section class="section section--dark">
+        <div class="container">
+            <div class="section-label">Positionierung</div>
+
+            <div class="positioning-statement">
+                <p>
+                    F&uuml;r Z&uuml;rcher Autobesitzer, die <strong>keine &uuml;berfl&uuml;ssigen
+                    Reparaturen</strong> mehr bezahlen wollen, ist die Garage Wollishofen
+                    die vertrauensw&uuml;rdige, unabh&auml;ngige Werkstatt, die
+                    <strong>nur repariert, was kaputt ist</strong> &mdash; mit Pr&auml;zision,
+                    pers&ouml;nlicher Integrit&auml;t und ehrlichen Preisen.
+                </p>
+                <p style="margin-top: 1.5rem;">
+                    Im Gegensatz zu Markenh&auml;ndlern und Werkstattketten bauen wir
+                    <strong>Beziehungen, nicht Rechnungen</strong>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LOKALE SEO-STRATEGIE ==================== -->
+    <section class="section section--medium">
+        <div class="container">
+            <div class="section-label">Lokale Sichtbarkeit</div>
+
+            <div style="max-width: 750px; margin-bottom: 4rem;">
+                <h3 class="bespoke-headline">
+                    Wer in Wollishofen<br>
+                    <span>&laquo; Garage &raquo; sucht, findet uns.</span>
+                </h3>
+                <p class="bespoke-lead">
+                    Lokale Suchmaschinenoptimierung ist f&uuml;r eine Quartierwerkstatt kein Nice-to-have &mdash;
+                    es ist die <strong>digitale Eingangst&uuml;r</strong>.
+                    So stellen wir sicher, dass jeder Autobesitzer in Wollishofen uns findet.
+                </p>
+            </div>
+
+            <div class="services-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="service-card">
+                    <h3 class="service-name">Google Business</h3>
+                    <p class="service-tagline">Profil &amp; Rezensionen</p>
+                    <p class="service-desc">
+                        Vollst&auml;ndig optimiertes Google-Unternehmensprofil:
+                        professionelle Fotos, aktuelle &Ouml;ffnungszeiten, regelm&auml;ssige
+                        Google Posts mit saisonalen Tipps. Ziel: 50+ Bewertungen, 4.8+ Sterne.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h3 class="service-name">Lokale Schl&uuml;sselw&ouml;rter</h3>
+                    <p class="service-tagline">Gefunden werden</p>
+                    <p class="service-desc">
+                        &laquo; Autowerkstatt Wollishofen &raquo;, &laquo; Garage Z&uuml;rich &raquo;,
+                        &laquo; MFK Vorbereitung Z&uuml;rich &raquo; &mdash; gezielte Inhalte f&uuml;r die
+                        Suchbegriffe, die unsere Kunden tats&auml;chlich eingeben.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h3 class="service-name">Verzeichnisse</h3>
+                    <p class="service-tagline">Konsistente Pr&auml;senz</p>
+                    <p class="service-desc">
+                        Einheitlicher Auftritt auf local.ch, search.ch, Mappsch und
+                        allen relevanten Plattformen. Gleicher Name, gleiche Adresse,
+                        gleiche Nummer &mdash; &uuml;berall.
+                    </p>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 900px;">
+                <div class="bespoke-promise">
+                    <p>
+                        <strong>Content-Strategie:</strong> W&ouml;chentliche Google Posts mit saisonalen
+                        Themen &mdash; Wintercheck-Checkliste, Pneuwechsel-Erinnerung, MFK-Tipps.
+                        Jeder Post st&auml;rkt die lokale Sichtbarkeit.
+                    </p>
+                </div>
+                <div class="bespoke-promise">
+                    <p>
+                        <strong>Bewertungs-Kampagne:</strong> Zufriedene Kunden aktiv um eine
+                        Google-Bewertung bitten &mdash; pers&ouml;nlich, nach Abholung.
+                        Jede ehrliche Bewertung ist mehr wert als jede Werbung.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== QUARTIER-MARKETING ==================== -->
+    <section class="section section--dark">
+        <div class="container">
+            <div class="section-label">Vertrauen im Quartier</div>
+
+            <div style="max-width: 750px; margin-bottom: 4rem;">
+                <h3 class="bespoke-headline">
+                    Nicht Werbung.<br>
+                    <span>Nachbarschaft.</span>
+                </h3>
+                <p class="bespoke-lead">
+                    In Wollishofen z&auml;hlt nicht der lauteste Auftritt, sondern der ehrlichste.
+                    Unser Marketing setzt auf <strong>Vertrauen, Pr&auml;senz und echten Mehrwert</strong>
+                    f&uuml;r die Menschen im Quartier.
+                </p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <p class="value-number">01</p>
+                    <h3 class="value-title">Quartier&shy;brief</h3>
+                    <p class="value-subtitle">Pers&ouml;nlich, nicht anonym</p>
+                    <p class="value-desc">
+                        Ein saisonaler Brief an die Haushalte in Wollishofen &mdash; keine
+                        Hochglanz-Werbung, sondern ein ehrlicher Gruss mit praktischen
+                        Autotipps f&uuml;r die Jahreszeit. Handschriftliche Unterschrift.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <p class="value-number">02</p>
+                    <h3 class="value-title">Gratis-Check</h3>
+                    <p class="value-subtitle">Vertrauen durch Kompetenz</p>
+                    <p class="value-desc">
+                        Einmal im Fr&uuml;hling, einmal im Herbst: ein offener Samstag,
+                        an dem jeder Nachbar sein Auto kostenlos pr&uuml;fen lassen kann.
+                        Kein Verkaufsdruck &mdash; nur ehrliche Diagnose.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <p class="value-number">03</p>
+                    <h3 class="value-title">Empfeh&shy;lungen</h3>
+                    <p class="value-subtitle">Mundpropaganda verdienen</p>
+                    <p class="value-desc">
+                        Wer uns weiterempfiehlt, bekommt beim n&auml;chsten Besuch
+                        eine kleine Aufmerksamkeit. Keine Rabattschlacht &mdash;
+                        echte Wertsch&auml;tzung f&uuml;r echtes Vertrauen.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <p class="value-number">04</p>
+                    <h3 class="value-title">Quartier&shy;partner</h3>
+                    <p class="value-subtitle">Lokal vernetzt</p>
+                    <p class="value-desc">
+                        Kooperationen mit lokalen Gesch&auml;ften, dem Quartierverein
+                        und dem GP Mutschellen. Pr&auml;senz an Quartierfesten.
+                        Teil des Quartiers &mdash; nicht nur eine Adresse darin.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bespoke-promise" style="margin-top: 3rem; max-width: 750px;">
+                <p>
+                    <strong>Das Prinzip:</strong> Jede Begegnung ist eine Chance, Kompetenz und
+                    Fairness zu zeigen. Wir gewinnen Kunden nicht durch Versprechen,
+                    sondern durch <strong>Erfahrungen, die weiterz&auml;hlt werden</strong>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>Garage Wollishofen</h2>
+                    <p>Ihre Werkstatt des Vertrauens in Z&uuml;rich-Wollishofen.</p>
+                    <p style="margin-top: 1rem; font-style: italic; color: var(--text-muted);">
+                        Bilen &amp; Yanar &mdash; Der Wissende &amp; Der Brennende
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Kontakt</h4>
+                    <p>Mutschellenstrasse 101</p>
+                    <p>8038 Z&uuml;rich, Schweiz</p>
+                    <a href="tel:+41762458329">076 245 83 29</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>&Ouml;ffnungszeiten</h4>
+                    <p>Mo &ndash; Fr: 08:30 &ndash; 18:30</p>
+                    <p>Sa: 10:00 &ndash; 16:00</p>
+                    <p>So: Geschlossen</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Garage Wollishofen &mdash; Markenkonzept</p>
+                <p>Strategie &amp; Designkonzept</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
